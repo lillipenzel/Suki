@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f0e8">
 
-  <title>Suki – BARF Rechner</title>
+  <title>Suki – Futterrechner</title>
 
   <!-- App-Icon -->
   <link rel="apple-touch-icon" href="658CA407-13BF-4EBA-B7C4-C5722040AA3B.png">
@@ -22,7 +22,6 @@
       --accent-dark: #806849;
       --border: #e9e0d4;
       --soft: #eee7dc;
-      --danger: #b65e52;
     }
 
     * {
@@ -31,7 +30,6 @@
 
     body {
       margin: 0;
-      padding: 0;
       background: var(--background);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -46,7 +44,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .eyebrow {
@@ -83,7 +81,7 @@
       font-family: Georgia, serif;
       font-size: 21px;
       font-weight: 500;
-      margin: 0 0 16px;
+      margin: 0 0 17px;
     }
 
     .label {
@@ -112,65 +110,62 @@
       border-color: var(--accent);
     }
 
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: end;
+    .field {
+      margin-bottom: 17px;
     }
 
-    button {
-      border: 0;
-      border-radius: 11px;
-      padding: 14px 18px;
-      min-height: 48px;
-      background: var(--accent);
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .secondary-button {
-      background: var(--soft);
-      color: var(--text);
-    }
-
-    .delete-button {
-      background: transparent;
-      color: var(--danger);
-      padding: 5px 8px;
-      min-height: auto;
-      font-size: 12px;
-    }
-
-    .weight-display {
-      margin-top: 15px;
-      padding: 16px;
+    .info-box {
       background: var(--soft);
       border-radius: 13px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+
+    .info-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .weight-display span {
-      color: var(--muted);
+      gap: 12px;
+      padding: 7px 0;
       font-size: 13px;
     }
 
-    .weight-display strong {
-      font-family: Georgia, serif;
-      font-size: 25px;
-      font-weight: 500;
+    .info-row span:first-child {
+      color: var(--muted);
     }
 
-    .meal-select {
-      margin-bottom: 18px;
+    .info-row strong {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .result-main {
+      background: #e9dfd0;
+      border-radius: 16px;
+      padding: 21px 16px;
+      text-align: center;
+      margin-bottom: 13px;
+    }
+
+    .result-main .result-label {
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .result-main strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 43px;
+      font-weight: 500;
+      margin: 8px 0 3px;
+    }
+
+    .result-main small {
+      color: var(--accent-dark);
+      font-size: 13px;
     }
 
     .result-grid {
@@ -181,46 +176,20 @@
 
     .result-box {
       background: var(--soft);
-      border-radius: 14px;
-      padding: 16px 12px;
+      border-radius: 13px;
+      padding: 15px 12px;
     }
 
-    .result-box .result-label {
+    .result-box span {
+      display: block;
       color: var(--muted);
       font-size: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .result-box strong {
-      display: block;
       font-family: Georgia, serif;
-      font-size: 27px;
-      font-weight: 500;
-    }
-
-    .result-box small {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .total-box {
-      background: #e9dfd0;
-      border-radius: 14px;
-      padding: 17px;
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .total-box span {
-      font-size: 13px;
-      color: var(--accent-dark);
-    }
-
-    .total-box strong {
-      font-family: Georgia, serif;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 500;
     }
 
@@ -228,38 +197,29 @@
       color: var(--muted);
       font-size: 12px;
       line-height: 1.6;
-      margin: 14px 2px 0;
+      margin: 15px 2px 0;
     }
 
-    .history-entry {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .history-entry:last-child {
-      border-bottom: 0;
-    }
-
-    .history-date {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .history-weight {
-      font-size: 16px;
+    .button {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 18px;
+      background: var(--accent);
+      color: white;
+      font-size: 14px;
       font-weight: 600;
-      margin-top: 3px;
+      cursor: pointer;
+      margin-top: 5px;
     }
 
-    .empty {
-      color: var(--muted);
-      font-size: 13px;
+    .status {
       text-align: center;
-      padding: 15px 0;
+      font-size: 12px;
+      color: var(--accent-dark);
+      margin-top: 10px;
+      min-height: 17px;
     }
 
     .footer {
@@ -278,247 +238,470 @@
         padding: 17px;
       }
 
-      .result-box strong {
-        font-size: 24px;
+      .result-main strong {
+        font-size: 38px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="container">
 
-    <header>
-      <div class="eyebrow">Sukis Ernährung</div>
-      <h1>BARF Rechner</h1>
-      <p>Gewicht, Tagesration und Mahlzeiten im Überblick</p>
-    </header>
+<main class="container">
 
-    <section class="card">
-      <h2>Aktuelles Gewicht</h2>
+  <header>
+    <div class="eyebrow">Sukis Ernährung</div>
+    <h1>Futterrechner</h1>
+    <p>Die tägliche Nassfuttermenge im Überblick</p>
+  </header>
 
-      <label class="label" for="weightInput">Gewicht in Kilogramm</label>
+  <!-- Einstellungen -->
+  <section class="card">
+    <h2>Einstellungen</h2>
 
-      <div class="input-row">
-        <input
-          id="weightInput"
-          type="number"
-          min="0.1"
-          step="0.1"
-          placeholder="z. B. 5,6"
-        >
-        <button onclick="saveWeight()">Speichern</button>
-      </div>
-
-      <div class="weight-display">
-        <span>Letztes gespeichertes Gewicht</span>
-        <strong id="currentWeight">5,6 kg</strong>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Mahlzeiten & Tagesration</h2>
-
-      <div class="meal-select">
-        <label class="label" for="mealCount">Mahlzeiten pro Tag</label>
-        <select id="mealCount" onchange="updateCalculation()">
-          <option value="2">2 Mahlzeiten</option>
-          <option value="3">3 Mahlzeiten</option>
-          <option value="4" selected>4 Mahlzeiten</option>
-          <option value="5">5 Mahlzeiten</option>
-          <option value="6">6 Mahlzeiten</option>
-        </select>
-      </div>
-
-      <div class="result-grid">
-        <div class="result-box">
-          <div class="result-label">Fleisch pro Mahlzeit</div>
-          <strong id="meatPerMeal">98 g</strong>
-          <small>7 % des Körpergewichts täglich</small>
-        </div>
-
-        <div class="result-box">
-          <div class="result-label">Obst pro Mahlzeit</div>
-          <strong id="fruitPerMeal">28 g</strong>
-          <small>2 % des Körpergewichts täglich</small>
-        </div>
-      </div>
-
-      <div class="total-box">
-        <span>Gesamte Tagesmenge</span>
-        <strong id="dailyTotal">504 g</strong>
-      </div>
-
-      <p class="note">
-        Die Werte beruhen auf den hinterlegten Rechenannahmen:
-        7 % des Körpergewichts für Fleisch und 2 % für Obst.
-        Die Mengen werden auf die gewählte Anzahl der Mahlzeiten verteilt.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>Gewichtsverlauf</h2>
-      <div id="historyList"></div>
-      <button
-        class="secondary-button"
-        style="width:100%; margin-top:12px;"
-        onclick="clearHistory()"
+    <div class="field">
+      <label class="label" for="birthdate">
+        Geburtsdatum
+      </label>
+      <input
+        type="date"
+        id="birthdate"
+        value="2026-08-26"
+        onchange="updateAndSave()"
       >
-        Gewichtsverlauf löschen
-      </button>
-    </section>
-
-    <div class="footer">
-      Suki · BARF Rechner
     </div>
 
-  </main>
+    <div class="field">
+      <label class="label" for="targetWeight">
+        Voraussichtliches Endgewicht (kg)
+      </label>
+      <input
+        type="number"
+        id="targetWeight"
+        min="1"
+        max="30"
+        step="0.5"
+        value="20"
+        onchange="updateAndSave()"
+      >
+    </div>
 
-  <script>
-    const DEFAULT_WEIGHT = 5.6;
+    <div class="field">
+      <label class="label" for="mealCount">
+        Mahlzeiten pro Tag
+      </label>
+      <select
+        id="mealCount"
+        onchange="updateAndSave()"
+      >
+        <option value="2">2 Mahlzeiten</option>
+        <option value="3" selected>3 Mahlzeiten</option>
+        <option value="4">4 Mahlzeiten</option>
+        <option value="5">5 Mahlzeiten</option>
+        <option value="6">6 Mahlzeiten</option>
+      </select>
+    </div>
 
-    let weight = Number(localStorage.getItem("sukiWeight")) || DEFAULT_WEIGHT;
+    <button class="button" onclick="saveSettings()">
+      Einstellungen speichern
+    </button>
 
-    let history = JSON.parse(
-      localStorage.getItem("sukiWeightHistory") || "[]"
+    <div class="status" id="saveStatus">
+      Einstellungen werden automatisch gespeichert.
+    </div>
+  </section>
+
+  <!-- Alter und Gewichtsklasse -->
+  <section class="card">
+    <h2>Sukis aktuelle Daten</h2>
+
+    <div class="info-box">
+      <div class="info-row">
+        <span>Aktuelles Alter</span>
+        <strong id="currentAge">–</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Altersstufe</span>
+        <strong id="ageGroup">–</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Gewichtsklasse</span>
+        <strong id="weightGroup">–</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Fütterungsempfehlung</span>
+        <strong id="recommendedRange">–</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berechnung -->
+  <section class="card">
+    <h2>Fütterungsmenge</h2>
+
+    <div class="result-main">
+      <div class="result-label">
+        Nassfutter pro Mahlzeit
+      </div>
+
+      <strong id="perMeal">–</strong>
+
+      <small id="mealDescription">
+        Bei 3 Mahlzeiten täglich
+      </small>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-box">
+        <span>Gesamt pro Tag</span>
+        <strong id="dailyAmount">–</strong>
+      </div>
+
+      <div class="result-box">
+        <span>Gewählte Mahlzeiten</span>
+        <strong id="mealAmount">3</strong>
+      </div>
+    </div>
+
+    <p class="note">
+      Die Tagesmenge wird anhand der Fütterungstabelle,
+      des voraussichtlichen Endgewichts und der aktuellen
+      Altersstufe berechnet. Bei mehreren Mahlzeiten wird
+      die Tagesmenge gleichmäßig aufgeteilt.
+    </p>
+  </section>
+
+  <div class="footer">
+    Suki · Nassfutter-Rechner
+  </div>
+
+</main>
+
+<script>
+
+  const STORAGE_KEY = "sukiWetFoodSettings";
+
+  const DEFAULT_SETTINGS = {
+    birthdate: "2026-08-26",
+    targetWeight: 20,
+    mealCount: 3
+  };
+
+  // Fütterungsempfehlung aus der Zooplus-Tabelle
+  // Angaben in Gramm pro Tag
+
+  const FEEDING_TABLE = {
+    small: {
+      label: "Bis 5 kg",
+      minWeight: 0,
+      maxWeight: 5,
+      age0to3: [200, 400],
+      age4to6: [400, 400],
+      age7to18: [400, 400]
+    },
+
+    medium: {
+      label: "6–15 kg",
+      minWeight: 6,
+      maxWeight: 15,
+      age0to3: [400, 800],
+      age4to6: [400, 1000],
+      age7to18: [400, 800]
+    },
+
+    large: {
+      label: "16–30 kg",
+      minWeight: 16,
+      maxWeight: 30,
+      age0to3: [800, 1200],
+      age4to6: [800, 1600],
+      age7to18: [800, 1200]
+    }
+  };
+
+  function loadSettings() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (!saved) {
+        return { ...DEFAULT_SETTINGS };
+      }
+
+      return {
+        ...DEFAULT_SETTINGS,
+        ...JSON.parse(saved)
+      };
+    } catch (error) {
+      return { ...DEFAULT_SETTINGS };
+    }
+  }
+
+  let settings = loadSettings();
+
+  function saveSettings() {
+    settings = {
+      birthdate: document.getElementById("birthdate").value,
+      targetWeight: Number(
+        document.getElementById("targetWeight").value
+      ),
+      mealCount: Number(
+        document.getElementById("mealCount").value
+      )
+    };
+
+    if (
+      !settings.birthdate ||
+      !Number.isFinite(settings.targetWeight) ||
+      settings.targetWeight <= 0 ||
+      settings.targetWeight > 30
+    ) {
+      alert("Bitte überprüfe deine Eingaben. Das Endgewicht muss zwischen 1 und 30 kg liegen.");
+      return;
+    }
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(settings)
     );
 
-    function formatGrams(value) {
-      return Math.round(value) + " g";
+    document.getElementById("saveStatus").textContent =
+      "Einstellungen erfolgreich gespeichert.";
+
+    calculate();
+  }
+
+  function updateAndSave() {
+    saveSettings();
+  }
+
+  function getAge(birthdate) {
+    const parts = birthdate.split("-").map(Number);
+
+    if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) {
+      return null;
     }
 
-    function formatWeight(value) {
-      return value.toLocaleString("de-DE", {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 2
-      }) + " kg";
+    const birth = new Date(parts[0], parts[1] - 1, parts[2]);
+    const today = new Date();
+
+    birth.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    if (
+      Number.isNaN(birth.getTime()) ||
+      birth.getFullYear() !== parts[0] ||
+      birth.getMonth() !== parts[1] - 1 ||
+      birth.getDate() !== parts[2] ||
+      birth > today
+    ) {
+      return null;
     }
 
-    function saveWeight() {
-      const input = document.getElementById("weightInput");
-      const newWeight = Number(input.value.replace(",", "."));
+    let months =
+      (today.getFullYear() - birth.getFullYear()) * 12 +
+      today.getMonth() - birth.getMonth();
 
-      if (!Number.isFinite(newWeight) || newWeight <= 0) {
-        alert("Bitte gib ein gültiges Gewicht ein.");
-        return;
-      }
-
-      weight = newWeight;
-
-      localStorage.setItem("sukiWeight", String(weight));
-
-      const today = new Date().toLocaleDateString("de-DE");
-
-      history.unshift({
-        weight: weight,
-        date: today,
-        timestamp: Date.now()
-      });
-
-      localStorage.setItem(
-        "sukiWeightHistory",
-        JSON.stringify(history)
-      );
-
-      input.value = "";
-
-      updateDisplay();
-      renderHistory();
+    if (today.getDate() < birth.getDate()) {
+      months--;
     }
 
-    function updateCalculation() {
-      const meals = Number(
-        document.getElementById("mealCount").value
-      );
+    const anniversary = new Date(
+      birth.getFullYear(),
+      birth.getMonth() + months,
+      birth.getDate()
+    );
 
-      const dailyMeat = weight * 1000 * 0.07;
-      const dailyFruit = weight * 1000 * 0.02;
+    const days = Math.floor(
+      (today - anniversary) / (1000 * 60 * 60 * 24)
+    );
 
-      const meatPerMeal = dailyMeat / meals;
-      const fruitPerMeal = dailyFruit / meals;
-      const dailyTotal = dailyMeat + dailyFruit;
+    return { months, days };
+  }
 
-      document.getElementById("meatPerMeal").textContent =
-        formatGrams(meatPerMeal / 1);
-
-      document.getElementById("fruitPerMeal").textContent =
-        formatGrams(fruitPerMeal / 1);
-
-      document.getElementById("dailyTotal").textContent =
-        formatGrams(dailyTotal);
+  function getAgeGroup(months) {
+    if (months <= 3) {
+      return {
+        label: "Bis 3 Monate",
+        key: "age0to3"
+      };
     }
 
-    function updateDisplay() {
-      document.getElementById("currentWeight").textContent =
-        formatWeight(weight);
-
-      updateCalculation();
+    if (months <= 6) {
+      return {
+        label: "4–6 Monate",
+        key: "age4to6"
+      };
     }
 
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-
-      if (history.length === 0) {
-        list.innerHTML =
-          '<div class="empty">Noch keine Gewichtseinträge vorhanden.</div>';
-        return;
-      }
-
-      list.innerHTML = history.map((entry, index) => `
-        <div class="history-entry">
-          <div>
-            <div class="history-date">${escapeHTML(entry.date)}</div>
-            <div class="history-weight">${formatWeight(entry.weight)}</div>
-          </div>
-          <button
-            class="delete-button"
-            onclick="deleteEntry(${index})"
-          >
-            Löschen
-          </button>
-        </div>
-      `).join("");
+    if (months <= 18) {
+      return {
+        label: "7–18 Monate",
+        key: "age7to18"
+      };
     }
 
-    function deleteEntry(index) {
-      history.splice(index, 1);
+    return null;
+  }
 
-      localStorage.setItem(
-        "sukiWeightHistory",
-        JSON.stringify(history)
-      );
-
-      renderHistory();
+  function getWeightGroup(weight) {
+    if (weight <= 5) {
+      return FEEDING_TABLE.small;
     }
 
-    function clearHistory() {
-      if (!confirm("Möchtest du wirklich den gesamten Gewichtsverlauf löschen?")) {
-        return;
-      }
-
-      history = [];
-
-      localStorage.setItem(
-        "sukiWeightHistory",
-        JSON.stringify(history)
-      );
-
-      renderHistory();
+    if (weight <= 15) {
+      return FEEDING_TABLE.medium;
     }
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+    if (weight <= 30) {
+      return FEEDING_TABLE.large;
     }
 
-    // Beim Start gespeicherte Daten anzeigen
-    updateDisplay();
-    renderHistory();
-  </script>
+    return null;
+  }
+
+  function calculateDailyAmount(weight, group, ageKey) {
+    const range = group[ageKey];
+
+    const min = range[0];
+    const max = range[1];
+
+    if (min === max) {
+      return {
+        min,
+        max,
+        amount: min
+      };
+    }
+
+    const position = Math.max(
+      0,
+      Math.min(
+        1,
+        (weight - group.minWeight) /
+        (group.maxWeight - group.minWeight)
+      )
+    );
+
+    const amount = min + (max - min) * position;
+
+    return {
+      min,
+      max,
+      amount
+    };
+  }
+
+  function formatGrams(value) {
+    return Math.round(value).toLocaleString("de-DE") + " g";
+  }
+
+  function calculate() {
+    const birthdate =
+      document.getElementById("birthdate").value;
+
+    const weight =
+      Number(document.getElementById("targetWeight").value);
+
+    const meals =
+      Number(document.getElementById("mealCount").value);
+
+    const age = getAge(birthdate);
+
+    if (!age) {
+      showError("Bitte überprüfe das Geburtsdatum.");
+      return;
+    }
+
+    if (
+      !Number.isFinite(weight) ||
+      weight <= 0 ||
+      weight > 30
+    ) {
+      showError("Bitte gib ein Endgewicht zwischen 1 und 30 kg ein.");
+      return;
+    }
+
+    const ageGroup = getAgeGroup(age.months);
+
+    if (!ageGroup) {
+      showError("Die Tabelle enthält keine Empfehlung für Hunde über 18 Monate.");
+      return;
+    }
+
+    const weightGroup = getWeightGroup(weight);
+
+    if (!weightGroup) {
+      showError("Für dieses Endgewicht liegt keine Tabellenangabe vor.");
+      return;
+    }
+
+    const result = calculateDailyAmount(
+      weight,
+      weightGroup,
+      ageGroup.key
+    );
+
+    const dailyAmount = result.amount;
+    const perMeal = dailyAmount / meals;
+
+    document.getElementById("currentAge").textContent =
+      age.months + " Monate, " + age.days + " Tage";
+
+    document.getElementById("ageGroup").textContent =
+      ageGroup.label;
+
+    document.getElementById("weightGroup").textContent =
+      weightGroup.label;
+
+    document.getElementById("recommendedRange").textContent =
+      formatGrams(result.min) + " – " +
+      formatGrams(result.max);
+
+    document.getElementById("perMeal").textContent =
+      formatGrams(perMeal);
+
+    document.getElementById("dailyAmount").textContent =
+      formatGrams(dailyAmount);
+
+    document.getElementById("mealAmount").textContent =
+      meals;
+
+    document.getElementById("mealDescription").textContent =
+      "Bei " + meals + " Mahlzeiten täglich";
+
+    document.getElementById("saveStatus").textContent =
+      "Einstellungen werden automatisch gespeichert.";
+  }
+
+  function showError(message) {
+    document.getElementById("currentAge").textContent = "–";
+    document.getElementById("ageGroup").textContent = "–";
+    document.getElementById("weightGroup").textContent = "–";
+    document.getElementById("recommendedRange").textContent = "–";
+    document.getElementById("perMeal").textContent = "–";
+    document.getElementById("dailyAmount").textContent = "–";
+    document.getElementById("mealDescription").textContent = message;
+  }
+
+  function initialize() {
+    document.getElementById("birthdate").value =
+      settings.birthdate;
+
+    document.getElementById("targetWeight").value =
+      settings.targetWeight;
+
+    document.getElementById("mealCount").value =
+      settings.mealCount;
+
+    calculate();
+  }
+
+  initialize();
+
+</script>
+
 </body>
 </html>
